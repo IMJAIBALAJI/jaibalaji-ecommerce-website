@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JAIBALAJI - Online Shopping</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #2c3e50;
+            --secondary: #e74c3c;
+            --accent: #3498db;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #27ae60;
+        }
+
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            color: var(--secondary);
+            margin-right: 10px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 20px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+        }
+
+        nav ul li a:hover {
+            color: var(--secondary);
+        }
+
+        nav ul li a i {
+            margin-right: 5px;
+        }
+
+        .cart-icon {
+            position: relative;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background-color: var(--secondary);
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 30px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--secondary);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .btn:hover {
+            background-color: #c0392b;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Products Section */
+        .section-title {
+            text-align: center;
+            margin: 50px 0 30px;
+            font-size: 32px;
+            color: var(--dark);
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .product {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+
+        .product:hover {
+            transform: translateY(-10px);
+        }
+
+        .product-img {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        .product-content {
+            padding: 20px;
+        }
+
+        .product-title {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        .product-price {
+            font-size: 20px;
+            font-weight: bold;
+            color: var(--secondary);
+            margin-bottom: 15px;
+        }
+
+        .product-description {
+            color: #777;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        .product-rating {
+            color: #f39c12;
+            margin-bottom: 15px;
+        }
+
+        .add-to-cart {
+            width: 100%;
+            text-align: center;
+        }
+
+        /* Cart Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background-color: white;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+            padding: 20px;
+            position: relative;
+        }
+
+        .close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 24px;
+            cursor: pointer;
+            color: #777;
+        }
+
+        .cart-items {
+            margin: 20px 0;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .cart-item-info {
+            display: flex;
+            align-items: center;
+        }
+
+        .cart-item-img {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 5px;
+            margin-right: 15px;
+        }
+
+        .cart-item-details {
+            flex-grow: 1;
+        }
+
+        .cart-item-title {
+            font-weight: 500;
+        }
+
+        .cart-item-price {
+            color: var(--secondary);
+            font-weight: bold;
+        }
+
+        .cart-item-quantity {
+            display: flex;
+            align-items: center;
+        }
+
+        .quantity-btn {
+            background-color: #eee;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .quantity {
+            margin: 0 10px;
+            font-weight: bold;
+        }
+
+        .remove-item {
+            color: #e74c3c;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 18px;
+            margin-left: 15px;
+        }
+
+        .cart-total {
+            font-size: 20px;
+            font-weight: bold;
+            text-align: right;
+            margin: 20px 0;
+        }
+
+        .checkout-buttons {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        /* Payment Section */
+        .payment-section {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            margin: 30px 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .payment-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .payment-option {
+            flex-basis: calc(50% - 20px);
+            border: 2px solid #eee;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .payment-option:hover {
+            border-color: var(--accent);
+            transform: translateY(-5px);
+        }
+
+        .payment-option i {
+            font-size: 40px;
+            color: var(--accent);
+            margin-bottom: 15px;
+        }
+
+        .payment-option h3 {
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        .payment-option p {
+            color: #777;
+            font-size: 14px;
+        }
+
+        .qr-code {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .qr-code img {
+            max-width: 200px;
+            border: 1px solid #eee;
+            padding: 10px;
+            border-radius: 5px;
+        }
+
+        /* UPI ID Section */
+        .upi-details {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .upi-id {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            background: #f1f8ff;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .upi-id span {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .copy-btn {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background 0.3s;
+        }
+
+        .copy-btn:hover {
+            background: #2980b9;
+        }
+
+        .instructions {
+            margin-top: 20px;
+        }
+
+        .instructions ol {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+
+        .instructions li {
+            margin-bottom: 10px;
+            color: #555;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 50px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-section h3 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-section h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background-color: var(--secondary);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .social-icons a {
+            color: white;
+            background-color: rgba(255, 255, 255, 0.1);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .social-icons a:hover {
+            background-color: var(--secondary);
+            transform: translateY(-5px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            padding: 15px 25px;
+            background: var(--success);
+            color: white;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s;
+            z-index: 1000;
+        }
+
+        .notification.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            nav ul {
+                margin-top: 15px;
+                justify-content: center;
+            }
+
+            nav ul li {
+                margin: 0 10px;
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .hero p {
+                font-size: 18px;
+            }
+
+            .payment-option {
+                flex-basis: 100%;
+            }
+            
+            .checkout-buttons {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .checkout-buttons .btn {
+                width: 100%;
+                text-align: center;
+            }
+            
+            .upi-id {
+                flex-direction: column;
+                gap: 10px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <a href="#" class="logo">
+                    <i class="fas fa-store"></i>
+                    JAIBALAJI
+                </a>
+                <nav>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-home"></i> Home</a></li>
+                        <li><a href="#products"><i class="fas fa-box"></i> Products</a></li>
+                        <li><a href="#"><i class="fas fa-info-circle"></i> About</a></li>
+                        <li><a href="#"><i class="fas fa-phone"></i> Contact</a></li>
+                        <li>
+                            <a href="#" class="cart-icon" id="cartButton">
+                                <i class="fas fa-shopping-cart"></i> Cart
+                                <span class="cart-count" id="cartCount">0</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Welcome to JAIBALAJI</h1>
+            <p>Your one-stop shop for quality products at affordable prices. Discover our latest collection and enjoy seamless shopping with WhatsApp payment options.</p>
+            <a href="#products" class="btn">Shop Now</a>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="container">
+        <h2 class="section-title" id="products">Featured Products</h2>
+        <div class="products" id="productsContainer">
+            <!-- Products will be loaded dynamically with JavaScript -->
+        </div>
+    </section>
+
+    <!-- Payment Section -->
+    <section class="container">
+        <div class="payment-section">
+            <h2 class="section-title">Easy Payment Options</h2>
+            <p style="text-align: center; margin-bottom: 20px;">We offer convenient payment methods including WhatsApp payment and UPI options for a seamless shopping experience.</p>
+            
+            <div class="payment-options">
+                <div class="payment-option" onclick="initiateWhatsAppPayment()">
+                    <i class="fab fa-whatsapp"></i>
+                    <h3>Pay via WhatsApp</h3>
+                    <p>Click to send payment request via WhatsApp</p>
+                </div>
+                
+                <div class="payment-option">
+                    <i class="fas fa-qrcode"></i>
+                    <h3>UPI QR Code</h3>
+                    <p>Scan the QR code to pay via any UPI app</p>
+                    <div class="qr-code">
+                        <!-- QR code will be updated dynamically -->
+                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=upi://pay?pa=jaibalaji.store@ybl&pn=JAIBALAJI%20STORE&am=100&cu=INR" 
+                             alt="UPI QR Code" id="upiqr">
+                        <p>Scan with Google Pay, PhonePe, or any UPI app</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- UPI ID Payment Option -->
+            <div class="payment-option" style="margin: 20px auto; max-width: 600px;">
+                <i class="fas fa-university"></i>
+                <h3>Pay via UPI ID</h3>
+                <p>Use our UPI ID to make payment directly from any UPI app</p>
+                
+                <div class="upi-details">
+                    <div class="upi-id">
+                        <span id="upiId">jaibalaji.store@ybl</span>
+                        <button class="copy-btn" onclick="copyUpiId()">
+                            <i class="fas fa-copy"></i> Copy UPI ID
+                        </button>
+                    </div>
+                    
+                    <div class="instructions">
+                        <h4>How to pay via UPI ID:</h4>
+                        <ol>
+                            <li>Open your UPI app (Google Pay, PhonePe, Paytm, etc.)</li>
+                            <li>Select "Send Money" or "Pay"</li>
+                            <li>Paste or enter our UPI ID: <strong>jaibalaji.store@ybl</strong></li>
+                            <li>Enter the amount: ₹<span id="amountValue">0</span></li>
+                            <li>Add a note with your order number</li>
+                            <li>Complete the payment</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Modal -->
+    <div class="modal" id="cartModal">
+        <div class="modal-content">
+            <span class="close" id="closeModal">&times;</span>
+            <h2>Your Shopping Cart</h2>
+            <div class="cart-items" id="cartItems">
+                <!-- Cart items will be loaded here -->
+            </div>
+            <div class="cart-total">
+                Total: ₹<span id="cartTotal">0</span>
+            </div>
+            <div class="checkout-buttons">
+                <button class="btn" onclick="continueShopping()">Continue Shopping</button>
+                <button class="btn" onclick="initiateWhatsAppPayment()">Checkout via WhatsApp</button>
+                <button class="btn" style="background-color: #9b59b6;" onclick="showUpiPayment()">Pay via UPI</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- UPI Payment Modal -->
+    <div class="modal" id="upiModal">
+        <div class="modal-content">
+            <span class="close" onclick="closeUpiModal()">&times;</span>
+            <h2>Pay via UPI</h2>
+            
+            <div class="amount-section" style="text-align: center; margin: 25px 0; padding: 20px; background: linear-gradient(135deg, #4CAF50 0%, #2E7D32 100%); border-radius: 12px; color: white;">
+                <div class="amount-label" style="font-size: 18px; margin-bottom: 10px;">Total Amount to Pay:</div>
+                <div class="amount" style="font-size: 36px; font-weight: bold;">₹<span id="upiTotalAmount">0</span></div>
+            </div>
+            
+            <div class="payment-options">
+                <div class="payment-option">
+                    <i class="fas fa-qrcode"></i>
+                    <h3>Scan QR Code</h3>
+                    <p>Scan the QR code using any UPI app</p>
+                    
+                    <div class="qr-code">
+                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=upi://pay?pa=jaibalaji.store@ybl&pn=JAIBALAJI%20STORE&am=100&cu=INR" 
+                             alt="UPI QR Code" id="upiQrCode">
+                        <p>Scan with PhonePe, GPay, Paytm or any UPI app</p>
+                    </div>
+                </div>
+                
+                <div class="payment-option">
+                    <i class="fas fa-university"></i>
+                    <h3>Use UPI ID</h3>
+                    <p>Send money directly to our UPI ID</p>
+                    
+                    <div class="upi-details">
+                        <div class="upi-id">
+                            <span id="modalUpiId">jaibalaji.store@ybl</span>
+                            <button class="copy-btn" onclick="copyUpiId()">
+                                <i class="fas fa-copy"></i> Copy
+                            </button>
+                        </div>
+                        
+                        <div class="instructions">
+                            <h4>How to pay:</h4>
+                            <ol>
+                                <li>Open your UPI app</li>
+                                <li>Select "Send Money" or "Pay"</li>
+                                <li>Paste our UPI ID</li>
+                                <li>Enter the amount shown above</li>
+                                <li>Complete the payment</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 30px;">
+                <button class="btn" onclick="closeUpiModal()">Continue Shopping</button>
+                <button class="btn" style="background-color: #25D366;" onclick="confirmViaWhatsApp()">
+                    <i class="fab fa-whatsapp"></i> Confirm Payment via WhatsApp
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>About JAIBALAJI</h3>
+                    <p>We are committed to providing quality products at affordable prices with a seamless shopping experience.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#products">Products</a></li>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Contact</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Contact Us</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Market Street, City, India</p>
+                    <p><i class="fas fa-phone"></i> +91 9876543210</p>
+                    <p><i class="fas fa-envelope"></i> info@jaibalaji.com</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2023 JAIBALAJI. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="notification" id="notification">UPI ID copied to clipboard!</div>
+
+    <script>
+        // Sample product data
+        const products = [
+            {
+                id: 1,
+                name: "Wireless Headphones",
+                price: 1999,
+                image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                description: "High-quality wireless headphones with noise cancellation.",
+                rating: 4.5
+            },
+            {
+                id: 2,
+                name: "Smart Watch",
+                price: 3499,
+                image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                description: "Feature-rich smartwatch with health monitoring.",
+                rating: 4.2
+            },
+            {
+                id: 3,
+                name: "Bluetooth Speaker",
+                price: 1499,
+                image: "https://images.unsplash.com/photo-1546435770-a3e426bf472b?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                description: "Portable Bluetooth speaker with amazing sound quality.",
+                rating: 4.7
+            },
+            {
+                id: 4,
+                name: "Smartphone",
+                price: 15999,
+                image: "https://images.unsplash.com/photo-1598327105666-5b89351aff97?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                description: "Latest smartphone with high-end camera and performance.",
+                rating: 4.8
+            },
+            {
+                id: 5,
+                name: "Laptop Backpack",
+                price: 1299,
+                image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                description: "Durable laptop backpack with multiple compartments.",
+                rating: 4.3
+            },
+            {
+                id: 6,
+                name: "Fitness Tracker",
+                price: 2499,
+                image: "https://images.unsplash.com/photo-1575311373936-9e757cdc936d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                description: "Advanced fitness tracker with heart rate monitoring.",
+                rating: 4.6
+            }
+        ];
+
+        // Cart functionality
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        const cartCount = document.getElementById('cartCount');
+        const cartItems = document.getElementById('cartItems');
+        const cartTotal = document.getElementById('cartTotal');
+        const cartModal = document.getElementById('cartModal');
+        const cartButton = document.getElementById('cartButton');
+        const closeModal = document.getElementById('closeModal');
+        const upiModal = document.getElementById('upiModal');
+
+        // Display products
+        function displayProducts() {
+            const productsContainer = document.getElementById('productsContainer');
+            productsContainer.innerHTML = '';
+            
+            products.forEach(product => {
+                const productEl = document.createElement('div');
+                productEl.classList.add('product');
+                productEl.innerHTML = `
+                    <img src="${product.image}" alt="${product.name}" class="product-img">
+                    <div class="product-content">
+                        <h3 class="product-title">${product.name}</h3>
+                        <div class="product-price">₹${product.price.toLocaleString()}</div>
+                        <div class="product-rating">
+                            ${getStarRating(product.rating)}
+                        </div>
+                        <p class="product-description">${product.description}</p>
+                        <button class="btn add-to-cart" onclick="addToCart(${product.id})">Add to Cart</button>
+                    </div>
+                `;
+                productsContainer.appendChild(productEl);
+            });
+        }
+
+        // Generate star rating HTML
+        function getStarRating(rating) {
+            let stars = '';
+            for (let i = 1; i <= 5; i++) {
+                if (i <= Math.floor(rating)) {
+                    stars += '<i class="fas fa-star"></i>';
+                } else if (i - 0.5 <= rating) {
+                    stars += '<i class="fas fa-star-half-alt"></i>';
+                } else {
+                    stars += '<i class="far fa-star"></i>';
+                }
+            }
+            return stars;
+        }
+
+        // Add to cart
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const existingItem = cart.find(item => item.id === productId);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({...product, quantity: 1});
+            }
+            
+            updateCart();
+            showNotification(`${product.name} added to cart!`);
+        }
+
+        // Remove from cart
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCart();
+        }
+
+        // Update quantity
+        function updateQuantity(productId, change) {
+            const item = cart.find(item => item.id === productId);
+            if (item) {
+                item.quantity += change;
+                if (item.quantity <= 0) {
+                    removeFromCart(productId);
+                } else {
+                    updateCart();
+                }
+            }
+        }
+
+        // Update cart UI and QR code
+        function updateCart() {
+            // Save to localStorage
+            localStorage.setItem('cart', JSON.stringify(cart));
+            
+            // Update cart count
+            const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
+            cartCount.textContent = totalItems;
+            
+            // Update cart items
+            cartItems.innerHTML = '';
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<p>Your cart is empty</p>';
+            } else {
+                cart.forEach(item => {
+                    const cartItem = document.createElement('div');
+                    cartItem.classList.add('cart-item');
+                    cartItem.innerHTML = `
+                        <div class="cart-item-info">
+                            <img src="${item.image}" alt="${item.name}" class="cart-item-img">
+                            <div class="cart-item-details">
+                                <div class="cart-item-title">${item.name}</div>
+                                <div class="cart-item-price">₹${item.price.toLocaleString()}</div>
+                            </div>
+                        </div>
+                        <div class="cart-item-quantity">
+                            <button class="quantity-btn" onclick="updateQuantity(${item.id}, -1)">-</button>
+                            <span class="quantity">${item.quantity}</span>
+                            <button class="quantity-btn" onclick="updateQuantity(${item.id}, 1)">+</button>
+                            <button class="remove-item" onclick="removeFromCart(${item.id})">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    `;
+                    cartItems.appendChild(cartItem);
+                });
+            }
+            
+            // Update total
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            cartTotal.textContent = total.toLocaleString();
+            
+            // Update QR code with current total
+            updateQRCode(total);
+            
+            // Update amount value
+            document.getElementById('amountValue').textContent = total.toLocaleString();
+        }
+        
+        // Update QR code with current total amount
+        function updateQRCode(amount) {
+            // Replace with your actual UPI ID
+            const upiId = "jaibalaji.store@ybl";
+            const qrCodeImg = document.getElementById('upiqr');
+            qrCodeImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=upi://pay?pa=${upiId}&pn=JAIBALAJI%20STORE&am=${amount}&cu=INR`;
+        }
+
+        // Show notification
+        function showNotification(message) {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        // Copy UPI ID to clipboard
+        function copyUpiId() {
+            const upiId = "jaibalaji.store@ybl"; // Replace with your actual UPI ID
+            navigator.clipboard.writeText(upiId).then(() => {
+                showNotification("UPI ID copied to clipboard!");
+            }).catch(err => {
+                showNotification("Failed to copy UPI ID");
+                console.error('Failed to copy: ', err);
+            });
+        }
+
+        // Initiate WhatsApp payment
+        function initiateWhatsAppPayment() {
+            if (cart.length === 0) {
+                showNotification('Your cart is empty!');
+                return;
+            }
+            
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            // Replace with your WhatsApp number (without + or 0)
+            const phoneNumber = "919876543210";
+            const message = `Hello, I would like to purchase the following items from JAIBALAJI:%0A%0A${generateOrderMessage()}%0A%0ATotal Amount: ₹${total.toLocaleString()}%0A%0APlease provide your UPI ID or proceed with the payment.`;
+            
+            window.open(`https://wa.me/${phoneNumber}?text=${message}`, '_blank');
+        }
+
+        // Generate order message for WhatsApp
+        function generateOrderMessage() {
+            return cart.map(item => 
+                `- ${item.name} (Qty: ${item.quantity}) - ₹${(item.price * item.quantity).toLocaleString()}`
+            ).join('%0A');
+        }
+
+        // Show UPI payment modal
+        function showUpiPayment() {
+            if (cart.length === 0) {
+                showNotification('Your cart is empty!');
+                return;
+            }
+            
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            document.getElementById('upiTotalAmount').textContent = total.toLocaleString();
+            
+            // Update QR code in modal
+            const upiId = "jaibalaji.store@ybl"; // Replace with your actual UPI ID
+            const qrCodeImg = document.getElementById('upiQrCode');
+            qrCodeImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=upi://pay?pa=${upiId}&pn=JAIBALAJI%20STORE&am=${total}&cu=INR`;
+            
+            cartModal.style.display = 'none';
+            upiModal.style.display = 'flex';
+        }
+
+        // Close UPI modal
+        function closeUpiModal() {
+            upiModal.style.display = 'none';
+        }
+
+        // Confirm via WhatsApp
+        function confirmViaWhatsApp() {
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const phoneNumber = "919876543210"; // Replace with your WhatsApp number
+            const message = `Hello, I have made a payment of ₹${total} to JAIBALAJI STORE. My order details are: [Please provide your order number and transaction ID].`;
+            
+            window.open(`https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`, '_blank');
+        }
+
+        // Continue shopping
+        function continueShopping() {
+            cartModal.style.display = 'none';
+        }
+
+        // Event listeners
+        cartButton.addEventListener('click', function(e) {
+            e.preventDefault();
+            cartModal.style.display = 'flex';
+        });
+
+        closeModal.addEventListener('click', function() {
+            cartModal.style.display = 'none';
+        });
+
+        window.addEventListener('click', function(e) {
+            if (e.target === cartModal) {
+                cartModal.style.display = 'none';
+            }
+            if (e.target === upiModal) {
+                upiModal.style.display = 'none';
+            }
+        });
+
+        // Initialize
+        displayProducts();
+        updateCart();
+    </script>
+</body>
+</html>
